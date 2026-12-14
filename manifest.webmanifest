@@ -1,0 +1,10 @@
+{
+  "name": "MACHBAR – Dein nächster guter Moment",
+  "short_name": "MACHBAR",
+  "description": "Entdecke kleine Ideen für deinen nächsten guten Moment.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100e1d",
+  "theme_color": "#17142b",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

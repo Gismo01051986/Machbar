@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17142b">
+  <meta name="description" content="MACHBAR – Entdecke kleine Ideen für deinen nächsten guten Moment.">
+  <title>MACHBAR – Dein nächster guter Moment</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MACHBAR Startseite"><span class="brand-mark">M</span><span>MACHBAR</span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="langToggle" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="installBtn" hidden data-i18n="install">Installieren</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">DEINE IDEE FÜR JETZT</span></div>
+      <h1 data-i18n="headline">Dein nächster<br><span>guter Moment</span><br>beginnt hier.</h1>
+      <p class="hero-copy" data-i18n="subheadline">Kleine Ideen. Neue Energie. Finde etwas, das du jetzt machen kannst.</p>
+    </section>
+
+    <section class="filters panel">
+      <div class="filter-group">
+        <label data-i18n="moodLabel">Worauf hast du Lust?</label>
+        <div class="chips" id="categoryChips">
+          <button class="chip active" data-category="all" data-i18n="all">Alles</button>
+          <button class="chip" data-category="creative" data-i18n="creative">Kreativ</button>
+          <button class="chip" data-category="learn" data-i18n="learn">Lernen</button>
+          <button class="chip" data-category="fun" data-i18n="fun">Spaß</button>
+          <button class="chip" data-category="focus" data-i18n="focus">Produktiv</button>
+          <button class="chip" data-category="calm" data-i18n="calm">Runterkommen</button>
+        </div>
+      </div>
+      <div class="filter-group time-filter">
+        <label for="timeSelect" data-i18n="timeLabel">Wie viel Zeit hast du?</label>
+        <select id="timeSelect">
+          <option value="all" data-i18n="anyTime">Egal, wie lange</option>
+          <option value="5">Bis 5 Minuten</option>
+          <option value="10">Bis 10 Minuten</option>
+          <option value="20">Bis 20 Minuten</option>
+          <option value="30">Bis 30 Minuten</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="discover-section">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="pickedForYou">FÜR DICH AUSGESUCHT</p><h2 data-i18n="discoverTitle">Was machen wir draus?</h2></div>
+        <button class="text-btn" id="surpriseBtn" data-i18n="surprise">Überrasch mich ↗</button>
+      </div>
+      <article class="activity-card" id="activityCard" aria-live="polite">
+        <div class="card-art" id="cardArt"><span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span><span class="art-emoji" id="cardEmoji">✦</span><span class="art-tag" id="cardTag">KREATIV</span></div>
+        <div class="card-content">
+          <div class="meta"><span id="cardCategory">Kreativ</span><span class="dot"></span><span id="cardTime">10 Min.</span></div>
+          <h3 id="cardTitle">Dein Mini-Moodboard</h3>
+          <p id="cardDescription">Sammle drei Farben, Bilder oder Wörter, die deine aktuelle Stimmung beschreiben.</p>
+          <div class="card-actions">
+            <button class="primary-btn" id="startBtn"><span>✦</span><span data-i18n="start">Los geht's</span></button>
+            <button class="round-btn" id="favoriteBtn" aria-label="Favorit speichern">♡</button>
+            <button class="round-btn" id="shareBtn" aria-label="Aktivität teilen">↗</button>
+          </div>
+        </div>
+      </article>
+      <div class="next-row">
+        <span id="resultCount">Idee 1 von 1</span>
+        <button class="next-btn" id="nextBtn" data-i18n="nextIdea">Nächste Idee <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="below-grid">
+      <section class="panel mini-panel">
+        <div class="mini-heading"><div><p class="eyebrow" data-i18n="yourProgress">DEIN FORTSCHRITT</p><h2 data-i18n="littleWins">Kleine Erfolge</h2></div><span class="stat-icon">✧</span></div>
+        <div class="stat-line"><strong id="completedCount">0</strong><span data-i18n="completed">Aktivitäten erledigt</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p class="muted small" data-i18n="progressHint">Jeder kleine Schritt zählt.</p>
+      </section>
+      <section class="panel mini-panel">
+        <div class="mini-heading"><div><p class="eyebrow" data-i18n="savedIdeas">DEINE SAMMLUNG</p><h2 data-i18n="favorites">Favoriten</h2></div><span class="stat-icon">♡</span></div>
+        <div class="stat-line"><strong id="favoriteCount">0</strong><span data-i18n="saved">gespeicherte Ideen</span></div>
+        <button class="outline-btn" id="showFavoritesBtn" data-i18n="showFavorites">Favoriten ansehen</button>
+      </section>
+    </section>
+
+    <section class="panel create-panel">
+      <div><p class="eyebrow" data-i18n="community">AUS IDEEN WIRD MEHR</p><h2 data-i18n="shareIdeaTitle">Hast du eine gute Idee?</h2><p class="muted" data-i18n="shareIdeaCopy">Erstelle deine eigene Aktivität und füge sie deiner Sammlung hinzu.</p></div>
+      <button class="secondary-btn" id="createBtn" data-i18n="createIdea">+ Idee erstellen</button>
+    </section>
+
+    <footer><span>© MACHBAR · <span data-i18n="footer">Mach etwas draus.</span></span><span class="footer-note">VERSION 0.1</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <p class="eyebrow" id="modalEyebrow">MACHBAR</p>
+      <h2 id="modalTitle">Aktivität</h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
