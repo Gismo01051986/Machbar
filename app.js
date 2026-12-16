@@ -21,6 +21,7 @@ const saveStore=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
 let custom=getStore("machbar_custom",[]), favorites=getStore("machbar_favorites",[]), completed=getStore("machbar_completed",[]);
 const t=k=>translations[lang][k]??k;
 const allActivities=()=>[...seed,...custom];
+alert("Geladene Aktivitäten: " + allActivities().length);
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});$("#langToggle").textContent=lang==="de"?"EN":"DE";$("#timeSelect").options[0].textContent=t("anyTime");renderStats();renderCurrent();}
 function categoryName(cat){return translations[lang].categoryNames[cat]||t(cat)}
 function filtered(){const limit=$("#timeSelect").value;return allActivities().filter(a=>(category==="all"||a.cat===category)&&(limit==="all"||a.time<=Number(limit)))}
