@@ -53,6 +53,7 @@ function renderCurrent(){
   }
 
   const a=current;
+ alert("Karte: " + !!document.getElementById("cardTitle") + " | Emoji: " + !!document.getElementById("cardEmoji"));
   $("#cardEmoji").textContent=a.emoji;
   $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
   $("#cardCategory").textContent=categoryName(a.cat);
