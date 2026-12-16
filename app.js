@@ -44,3 +44,4 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").hidden=true};
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 applyLanguage();const requested=new URLSearchParams(location.search).get("idea");if(requested){const found=allActivities().find(a=>a.id===requested);if(found){current=found;pool=filtered();poolIndex=Math.max(0,pool.findIndex(a=>a.id===found.id));renderCurrent()}else chooseActivity(true)}else chooseActivity(true);
+alert("MACHBAR: Ereignisse wurden eingerichtet!");
