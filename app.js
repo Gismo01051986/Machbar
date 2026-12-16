@@ -24,7 +24,12 @@ const allActivities=()=>[...seed,...custom];
 alert("Geladene Aktivitäten: " + allActivities().length);
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});$("#langToggle").textContent=lang==="de"?"EN":"DE";$("#timeSelect").options[0].textContent=t("anyTime");renderStats();renderCurrent();}
 function categoryName(cat){return translations[lang].categoryNames[cat]||t(cat)}
-function filtered(){const limit=$("#timeSelect").value;return allActivities().filter(a=>(category==="all"||a.cat===category)&&(limit==="all"||a.time<=Number(limit)))}
+function filtered(){
+  const limit=$("#timeSelect").value;
+  const result=allActivities().filter(a=>(category==="all"||a.cat===category)&&(limit==="all"||a.time<=Number(limit)));
+  alert("Filter: Kategorie=" + category + ", Zeit=" + limit + ", Treffer=" + result.length);
+  return result;
+}
 function chooseActivity(random=false){pool=filtered();if(!pool.length){current=null;renderCurrent();return}if(random)poolIndex=Math.floor(Math.random()*pool.length);else poolIndex=(poolIndex+1)%pool.length;current=pool[poolIndex];renderCurrent()}
 function renderCurrent(){
   if(!current){
