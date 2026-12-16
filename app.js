@@ -16,7 +16,7 @@ const seed = [
 ];
 let lang="de", category="all", current=null, pool=[], poolIndex=0, deferredInstall=null;
 const $=s=>document.querySelector(s);
-const getStore=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const getStore=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
 const saveStore=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
 let custom=getStore("machbar_custom",[]), favorites=getStore("machbar_favorites",[]), completed=getStore("machbar_completed",[]);
 const t=k=>translations[lang][k]??k;
