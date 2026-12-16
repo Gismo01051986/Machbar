@@ -42,6 +42,7 @@ alert("Test: Kategorie-Ereignisse werden eingerichtet");
 $("#categoryChips").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));chooseActivity(true)});
 alert("Test: Zeitfilter wird eingerichtet");
 alert("Test: Aktivitäts-Schaltflächen werden eingerichtet");
+alert("Elemente: " + ["timeSelect","nextBtn","surpriseBtn","startBtn","favoriteBtn","shareBtn","showFavoritesBtn","createBtn","closeModal","modalBackdrop","langToggle"].map(id => id + ": " + !!document.getElementById(id)).join("\n"));
 $("#timeSelect").addEventListener("change",()=>chooseActivity(true));$("#nextBtn").onclick=()=>chooseActivity(false);$("#surpriseBtn").onclick=()=>chooseActivity(true);$("#startBtn").onclick=startActivity;$("#favoriteBtn").onclick=toggleFavorite;$("#shareBtn").onclick=shareCurrent;$("#showFavoritesBtn").onclick=showFavorites;$("#createBtn").onclick=showCreate;$("#closeModal").onclick=closeModal;$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});$("#langToggle").onclick=()=>{lang=lang==="de"?"en":"de";applyLanguage()};
 alert("Test: Tastatur-Ereignisse werden eingerichtet");
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
