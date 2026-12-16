@@ -53,8 +53,8 @@ function renderCurrent(){
   }
 
   const a=current;
- alert("Karte: " + !!document.getElementById("cardTitle") + " | Emoji: " + !!document.getElementById("cardEmoji"));
-  $("#cardEmoji").textContent=a.emoji;
+ alert("HTML-Test: " + document.querySelectorAll("#cardTitle").length + " | " + document.querySelectorAll("#cardEmoji").length);
+   $("#cardEmoji").textContent=a.emoji;
   $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
   $("#cardCategory").textContent=categoryName(a.cat);
   $("#cardTime").textContent=`${a.time} ${t("minutes")}`;
