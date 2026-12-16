@@ -30,7 +30,21 @@ function filtered(){
   alert("Filter: Kategorie=" + category + ", Zeit=" + limit + ", Treffer=" + result.length);
   return result;
 }
-function chooseActivity(random=false){pool=filtered();if(!pool.length){current=null;renderCurrent();return}if(random)poolIndex=Math.floor(Math.random()*pool.length);else poolIndex=(poolIndex+1)%pool.length;current=pool[poolIndex];renderCurrent()}
+function chooseActivity(random=false){
+  pool=filtered();
+  if(!pool.length){
+    current=null;
+    renderCurrent();
+    return;
+  }
+  if(random)poolIndex=Math.floor(Math.random()*pool.length);
+  else poolIndex=(poolIndex+1)%pool.length;
+  current=pool[poolIndex];
+
+  alert("Ausgewählte Aktivität: " + current.title.de);
+
+  renderCurrent();
+}
 function renderCurrent(){
   if(!current){
     $("#activityCard").innerHTML=`<div class="empty">${t("noResults")}</div>`;
