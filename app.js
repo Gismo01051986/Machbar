@@ -43,6 +43,7 @@ $("#categoryChips").addEventListener("click",e=>{const b=e.target.closest("[data
 alert("Test: Zeitfilter wird eingerichtet");
 alert("Test: Aktivitäts-Schaltflächen werden eingerichtet");
 $("#timeSelect").addEventListener("change",()=>chooseActivity(true));$("#nextBtn").onclick=()=>chooseActivity(false);$("#surpriseBtn").onclick=()=>chooseActivity(true);$("#startBtn").onclick=startActivity;$("#favoriteBtn").onclick=toggleFavorite;$("#shareBtn").onclick=shareCurrent;$("#showFavoritesBtn").onclick=showFavorites;$("#createBtn").onclick=showCreate;$("#closeModal").onclick=closeModal;$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});$("#langToggle").onclick=()=>{lang=lang==="de"?"en":"de";applyLanguage()};
+alert("Test: Tastatur-Ereignisse werden eingerichtet");
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").hidden=true};
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
