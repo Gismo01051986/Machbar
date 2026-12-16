@@ -40,6 +40,7 @@ function chooseActivity(random=false){
   if(random)poolIndex=Math.floor(Math.random()*pool.length);
   else poolIndex=(poolIndex+1)%pool.length;
   current=pool[poolIndex];
+ alert("NACH AUSWAHL: " + (current ? current.title.de : "LEER"));
 
   alert("Ausgewählte Aktivität: " + current.title.de);
 
