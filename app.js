@@ -46,7 +46,8 @@ function chooseActivity(random=false){
   renderCurrent();
 }
 function renderCurrent(){
-  if(!current){
+  alert("RENDER-TEST: current=" + (current ? current.title.de : "LEER"));
+ if(!current){
     $("#activityCard").innerHTML=`<div class="empty">${t("noResults")}</div>`;
     $("#resultCount").textContent="—";
     return;
