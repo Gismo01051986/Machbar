@@ -38,22 +38,21 @@ function chooseActivity(random=false){
   if(random)poolIndex=Math.floor(Math.random()*pool.length);
   else poolIndex=(poolIndex+1)%pool.length;
   current=pool[poolIndex];
- alert("NACH AUSWAHL: " + (current ? current.title.de : "LEER"));
 
 
   renderCurrent();
 }
 function renderCurrent(){
-  alert("RENDER-TEST: current=" + (current ? current.title.de : "LEER"));
+  
  if(!current){
-    $("#activityCard").innerHTML=`<div class="empty">${t("noResults")}</div>`;
-    $("#resultCount").textContent="—";
-    return;
-  }
+  $("#cardTitle").textContent=t("noResults");
+  $("#cardDescription").textContent="";
+  $("#resultCount").textContent="—";
+  return;
+}
 
   const a=current;
- alert("Karteninhalt: " + document.getElementById("activityCard").innerHTML);
-   $("#cardEmoji").textContent=a.emoji;
+    $("#cardEmoji").textContent=a.emoji;
   $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
   $("#cardCategory").textContent=categoryName(a.cat);
   $("#cardTime").textContent=`${a.time} ${t("minutes")}`;
@@ -85,11 +84,9 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function showCreate(){const cats=["creative","learn","fun","focus","calm"];openModal(t("createTitle"),`<label class="field-label">${t("ideaName")}</label><input class="field" id="newTitle" maxlength="60" placeholder="..."><label class="field-label">${t("ideaDesc")}</label><textarea class="field" id="newDesc" maxlength="220" rows="3" placeholder="..."></textarea><label class="field-label">${t("ideaCategory")}</label><select class="field" id="newCat">${cats.map(c=>`<option value="${c}">${categoryName(c)}</option>`).join("")}</select><label class="field-label">${t("ideaTime")}</label><input class="field" id="newTime" type="number" min="1" max="120" value="10">`,[{label:t("saveIdea"),onClick:saveIdea},{label:t("close"),class:"outline-btn",onClick:closeModal}])}
 function saveIdea(){const title=$("#newTitle").value.trim(),desc=$("#newDesc").value.trim(),cat=$("#newCat").value,time=Math.max(1,Math.min(120,Number($("#newTime").value)||10));if(!title||!desc){toast(lang==="de"?"Bitte Titel und Beschreibung ausfüllen.":"Please add a title and description.");return}const item={id:"u"+Date.now(),cat,time,emoji:"✨",title:{de:title,en:title},desc:{de:desc,en:desc},steps:{de:"1. Lies deine Idee.\n2. Probiere sie in deinem Tempo aus.\n3. Markiere sie als erledigt.",en:"1. Read your idea.\n2. Try it at your own pace.\n3. Mark it as completed."}};custom.push(item);saveStore("machbar_custom",custom);category="all";document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.category==="all"));$("#timeSelect").value="all";closeModal();pool=filtered();poolIndex=pool.findIndex(x=>x.id===item.id);current=item;renderCurrent();toast(t("createdToast"))}
 $("#categoryChips").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));chooseActivity(true)});
-alert("Elemente: " + ["timeSelect","nextBtn","surpriseBtn","startBtn","favoriteBtn","shareBtn","showFavoritesBtn","createBtn","closeModal","modalBackdrop","langToggle"].map(id => id + ": " + !!document.getElementById(id)).join("\n"));
 $("#timeSelect").addEventListener("change",()=>chooseActivity(true));$("#nextBtn").onclick=()=>chooseActivity(false);$("#surpriseBtn").onclick=()=>chooseActivity(true);$("#startBtn").onclick=startActivity;$("#favoriteBtn").onclick=toggleFavorite;$("#shareBtn").onclick=shareCurrent;$("#showFavoritesBtn").onclick=showFavorites;$("#createBtn").onclick=showCreate;$("#closeModal").onclick=closeModal;$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});$("#langToggle").onclick=()=>{lang=lang==="de"?"en":"de";applyLanguage()};
-alert("Test: Tastatur-Ereignisse werden eingerichtet");
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").hidden=true};
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 applyLanguage();const requested=new URLSearchParams(location.search).get("idea");if(requested){const found=allActivities().find(a=>a.id===requested);if(found){current=found;pool=filtered();poolIndex=Math.max(0,pool.findIndex(a=>a.id===found.id));renderCurrent()}else chooseActivity(true)}else chooseActivity(true);
-alert("MACHBAR: Ereignisse wurden eingerichtet!");
+
