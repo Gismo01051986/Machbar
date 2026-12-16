@@ -25,8 +25,34 @@ function applyLanguage(){document.documentElement.lang=lang;document.querySelect
 function categoryName(cat){return translations[lang].categoryNames[cat]||t(cat)}
 function filtered(){const limit=$("#timeSelect").value;return allActivities().filter(a=>(category==="all"||a.cat===category)&&(limit==="all"||a.time<=Number(limit)))}
 function chooseActivity(random=false){pool=filtered();if(!pool.length){current=null;renderCurrent();return}if(random)poolIndex=Math.floor(Math.random()*pool.length);else poolIndex=(poolIndex+1)%pool.length;current=pool[poolIndex];renderCurrent()}
-function renderCurrent(){if(!current){$("#activityCard").innerHTML=`<div class="empty">${t("noResults")}</div>`;$("#resultCount").textContent="—";return}
- const a=current;$("#cardEmoji").textContent=a.emoji;$("#cardTag").textContent=categoryName(a.cat).toUpperCase();$("#cardCategory").textContent=categoryName(a.cat);$("#cardTime").textContent=`${a.time} ${t("minutes")}`;$("#cardTitle").textContent=a.title[lang]||a.title.de;$("#cardDescription").textContent=a.desc[lang]||a.desc.de;$("#favoriteBtn").classList.toggle("selected",favorites.includes(a.id));$("#favoriteBtn").textContent=favorites.includes(a.id)?"♥":"♡";$("#resultCount").textContent=`${pool.length?poolIndex+1:0} / ${pool.length}`;const colors={creative:"linear-gradient(135deg,#7654b9,#2a2450)",learn:"linear-gradient(135deg,#266f92,#1b284b)",fun:"linear-gradient(135deg,#bd704b,#48284f)",focus:"linear-gradient(135deg,#238b78,#1d3043)",calm:"linear-gradient(135deg,#548d83,#263d4c)"};$("#cardArt").style.background=colors[a.cat]||colors.creative;}
+function renderCurrent(){
+  if(!current){
+    $("#activityCard").innerHTML=`<div class="empty">${t("noResults")}</div>`;
+    $("#resultCount").textContent="—";
+    return;
+  }
+
+  const a=current;
+  $("#cardEmoji").textContent=a.emoji;
+  $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
+  $("#cardCategory").textContent=categoryName(a.cat);
+  $("#cardTime").textContent=`${a.time} ${t("minutes")}`;
+  $("#cardTitle").textContent=a.title[lang]||a.title.de;
+  $("#cardDescription").textContent=a.desc[lang]||a.desc.de;
+  $("#favoriteBtn").classList.toggle("selected",favorites.includes(a.id));
+  $("#favoriteBtn").textContent=favorites.includes(a.id)?"♥":"♡";
+  $("#resultCount").textContent=`${pool.length?poolIndex+1:0} / ${pool.length}`;
+
+  const colors={
+    creative:"linear-gradient(135deg,#7654b9,#2a2450)",
+    learn:"linear-gradient(135deg,#266f92,#1b284b)",
+    fun:"linear-gradient(135deg,#bd704b,#48284f)",
+    focus:"linear-gradient(135deg,#238b78,#1d3043)",
+    calm:"linear-gradient(135deg,#548d83,#263d4c)"
+  };
+
+  $("#cardArt").style.background=colors[a.cat]||colors.creative;
+}
 function renderStats(){ $("#completedCount").textContent=completed.length;$("#favoriteCount").textContent=favorites.length;$("#progressBar").style.width=`${Math.min(100,completed.length*10)}%`;}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
 function openModal(title,body,actions=[]){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modalActions").innerHTML="";actions.forEach(a=>{const b=document.createElement("button");b.className=a.class||"primary-btn";b.textContent=a.label;b.onclick=a.onClick;$("#modalActions").append(b)});$("#modalBackdrop").hidden=false}
