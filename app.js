@@ -53,14 +53,7 @@ function renderCurrent(){
   }
 
   const a=current;
- alert(
-  "HTML-Test: activityCard=" +
-  document.querySelectorAll("#activityCard").length +
-  " | cardTitle=" +
-  document.querySelectorAll("#cardTitle").length +
-  " | cardEmoji=" +
-  document.querySelectorAll("#cardEmoji").length
-);
+ alert("Karteninhalt: " + document.getElementById("activityCard").innerHTML);
    $("#cardEmoji").textContent=a.emoji;
   $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
   $("#cardCategory").textContent=categoryName(a.cat);
