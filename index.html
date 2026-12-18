@@ -98,21 +98,35 @@
     <footer><span>© MACHBAR · <span data-i18n="footer">Mach etwas draus.</span></span><span class="footer-note">VERSION 0.1</span></footer>
   </main>
 
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-      <p class="eyebrow" id="modalEyebrow">MACHBAR</p>
-      <h2 id="modalTitle">Aktivität</h2>
-      <div id="modalBody"></div>
-      <div class="modal-actions" id="modalActions"></div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="./app.js?v=3"></script>
-</body>
-</html>
+  
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+    <p class="eyebrow" id="modalEyebrow">MACHBAR</p>
+    <h2 id="modalTitle">Aktivität</h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </section>
+</div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.addEventListener("error", function(e) {
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;z-index:99999;bottom:0;left:0;right:0;background:#300;color:white;padding:16px;white-space:pre-wrap;max-height:50vh;overflow:auto;";
+  box.textContent = "JAVASCRIPT-FEHLER:\n" + (e.message || e.type) + "\nDatei: " + (e.filename || "unbekannt") + "\nZeile: " + (e.lineno || "?");
+  document.body.appendChild(box);
+});
+
+window.addEventListener("unhandledrejection", function(e) {
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;z-index:99999;bottom:0;left:0;right:0;background:#300;color:white;padding:16px;white-space:pre-wrap;";
+  box.textContent = "MODUL-FEHLER:\n" + e.reason;
+  document.body.appendChild(box);
+});
+</script>
+
+<script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
