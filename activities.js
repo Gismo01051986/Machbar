@@ -254,13 +254,6 @@ category: "creative",
       de: "Beispiel für ein Fantasie-Reiseplakat mit einer schwebenden Stadt über den Wolken.",
       en: "Example of a fantasy travel poster featuring a floating city above the clouds."
     }
-  },
-  {
-    src: "./images/reisebuero-unmoegliche-orte.png",
-    alt: {
-      de: "Noch einmal das Reiseplakat als Test für mehrere Bilder.",
-      en: "The travel poster shown again to test multiple images."
-    }
   }
 ],
   shortVersion: {
