@@ -2,7 +2,7 @@
 export const activities = [
   {
     id: "kreativ-020",
-    category: "kreativ",
+category: "creative",
     title: {
       de: "Die unmögliche Kettenreaktion",
       en: "The Impossible Chain Reaction"
@@ -49,7 +49,7 @@ export const activities = [
 
   {
     id: "kreativ-019",
-    category: "kreativ",
+category: "creative",
     title: {
       de: "So sieht Musik aus",
       en: "What Music Looks Like"
