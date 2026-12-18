@@ -1,5 +1,5 @@
 
-const CACHE = "machbar-v03";
+const CACHE = "machbar-v04";
 
 const ASSETS = [
   "./",
