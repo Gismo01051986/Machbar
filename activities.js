@@ -249,7 +249,7 @@ category: "creative",
   },
   images: [
     {
-      src: "./images/reisebuero-unmoegliche-orte.jpg",
+      src: "./images/reisebuero-unmoegliche-orte.png",
       alt: "Eine fantastische Insel zwischen schwebenden Wolken mit leuchtenden Gebäuden."
     }
   ],
