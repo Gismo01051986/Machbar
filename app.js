@@ -250,7 +250,60 @@ function renderStats(){ $("#completedCount").textContent=completed.length;$("#fa
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
 function openModal(title,body,actions=[]){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modalActions").innerHTML="";actions.forEach(a=>{const b=document.createElement("button");b.className=a.class||"primary-btn";b.textContent=a.label;b.onclick=a.onClick;$("#modalActions").append(b)});$("#modalBackdrop").hidden=false}
 function closeModal(){$("#modalBackdrop").hidden=true}
-function startActivity(){if(!current)return;const steps=(current.steps?.[lang]||current.steps?.de||t("startText")).replace(/\n/g,"<br>");openModal(t("started"),`<p>${t("activitySteps")}</p><p>${steps}</p>`,[{label:t("done"),onClick:()=>{if(!completed.includes(current.id)){completed.push(current.id);saveStore("machbar_completed",completed)}renderStats();closeModal();toast(t("doneToast"))}},{label:t("close"),class:"outline-btn",onClick:closeModal}])}
+
+function startActivity(){
+  if(!current)return;
+
+  const steps=(current.steps?.[lang]||current.steps?.de||t("startText"))
+    .replace(/\n/g,"<br>");
+
+  const images=Array.isArray(current.images)
+    ? current.images
+    : [];
+
+  const imageHTML=images.map(img=>{
+    const src=typeof img==="string" ? img : img.src;
+    const alt=typeof img==="string" ? "" : (img.alt || "");
+
+    if(!src)return "";
+
+    return `
+      <figure class="activity-image">
+        <img src="${src}" alt="${alt}" loading="lazy">
+        ${alt ? `<figcaption>${alt}</figcaption>` : ""}
+      </figure>
+    `;
+  }).join("");
+
+  openModal(
+    t("started"),
+    `
+      <p>${t("activitySteps")}</p>
+      ${imageHTML}
+      <p>${steps}</p>
+    `,
+    [
+      {
+        label:t("done"),
+        onClick:()=>{
+          if(!completed.includes(current.id)){
+            completed.push(current.id);
+            saveStore("machbar_completed",completed);
+          }
+          renderStats();
+          closeModal();
+          toast(t("doneToast"));
+        }
+      },
+      {
+        label:t("close"),
+        class:"outline-btn",
+        onClick:closeModal
+      }
+    ]
+  );
+}
+
 function toggleFavorite(){if(!current)return;if(favorites.includes(current.id)){favorites=favorites.filter(x=>x!==current.id);toast(t("removedToast"))}else{favorites.push(current.id);toast(t("savedToast"))}saveStore("machbar_favorites",favorites);renderStats();renderCurrent()}
 async function shareCurrent(){if(!current)return;const url=new URL(location.href);url.searchParams.set("idea",current.id);const text=`${current.title[lang]||current.title.de} – MACHBAR`;try{if(navigator.share)await navigator.share({title:"MACHBAR",text,url:url.toString()});else{await navigator.clipboard.writeText(`${text}\n${url}`);toast(t("sharedToast"))}}catch(e){if(e.name!=="AbortError")toast(t("shareFallback")+" "+url)}}
 function showFavorites(){const items=allActivities().filter(a=>favorites.includes(a.id));const body=items.length?`<div class="idea-list">${items.map(a=>`<div class="idea-row"><div><strong>${escapeHtml(a.title[lang]||a.title.de)}</strong><small>${categoryName(a.cat)} · ${a.time} ${t("minutes")}</small></div><button data-remove="${a.id}">${t("remove")}</button></div>`).join("")}</div>`:`<div class="empty">${t("emptyFavorites")}</div>`;openModal(t("favoritesTitle"),body,[{label:t("close"),onClick:closeModal}]);$("#modalBody").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{favorites=favorites.filter(x=>x!==b.dataset.remove);saveStore("machbar_favorites",favorites);renderStats();showFavorites()})}
