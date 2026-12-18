@@ -582,6 +582,147 @@ category: "creative",
     en: "Create your own pattern and turn it into a small fabric design."
   }
 },
+    
+{
+  id: "kreativ-009",
+  category: "creative",
+  title: {
+    de: "Erfinde dein eigenes Geheimzeichen",
+    en: "Invent Your Own Secret Symbol"
+  },
+  description: {
+    de: "Entwickle ein persönliches Zeichensystem, mit dem du Nachrichten verschlüsseln kannst. Erfinde eigene Symbole, gestalte einen Schlüssel und schreibe eine geheime Botschaft, die andere erst entschlüsseln müssen.",
+    en: "Create your own personal symbol system to encode messages. Invent symbols, design a key, and write a secret message that others must decipher."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 30, max: 50 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 35, max: 60 }
+  },
+  difficulty: "easy",
+  materials: {
+    de: [
+      "Papier oder ein Notizbuch",
+      "Bleistift und Radiergummi",
+      "Buntstifte oder Fineliner",
+      "Lineal",
+      "Optional: kleine Karte für den Geheimschlüssel"
+    ],
+    en: [
+      "Paper or a notebook",
+      "Pencil and eraser",
+      "Colored pencils or fine-liners",
+      "Ruler",
+      "Optional: a small card for your secret key"
+    ]
+  },
+  steps: {
+    de: [
+      "Überlege dir, wofür dein Geheimzeichensystem gedacht ist: für kurze Nachrichten, ein Fantasieland, ein Abenteuer oder ein eigenes Spiel.",
+      "Entscheide, ob du jeden Buchstaben durch ein Symbol ersetzt oder eigene Zeichen für ganze Wörter und Begriffe entwickelst.",
+      "Entwirf mindestens zehn unterschiedliche Symbole. Achte darauf, dass sie gut unterscheidbar und einfach nachzuzeichnen sind.",
+      "Erstelle eine übersichtliche Geheimzeichen-Tabelle. Schreibe neben jedes Symbol die Bedeutung.",
+      "Erfinde drei zusätzliche Sonderzeichen, zum Beispiel für Satzende, Frage oder Leerzeichen.",
+      "Verschlüssele eine kurze Nachricht mit deinem neuen Zeichensystem.",
+      "Schreibe die ursprüngliche Nachricht auf ein separates Blatt, damit du später überprüfen kannst, ob die Entschlüsselung stimmt.",
+      "Gestalte eine kleine Geheimschrift-Karte mit Namen, Symbolen und einer kurzen Erklärung deines Systems."
+    ],
+    en: [
+      "Decide what your secret symbol system is for: short messages, a fantasy world, an adventure, or your own game.",
+      "Choose whether each letter gets its own symbol or whether you want to create symbols for whole words and concepts.",
+      "Design at least ten different symbols. Make sure they are easy to distinguish and redraw.",
+      "Create a clear symbol key. Write the meaning next to each symbol.",
+      "Invent three extra symbols, for example for the end of a sentence, a question, or a space.",
+      "Encode a short message using your new system.",
+      "Write the original message on a separate sheet so you can check the decoding later.",
+      "Design a small secret-code card with a name, symbols, and a short explanation of your system."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Erfinde zehn Geheimzeichen, erstelle deinen Schlüssel und verschlüssele eine Nachricht.",
+    en: "Invent ten secret symbols, create your key, and encode a message."
+  }
+},
+
+{
+  id: "kreativ-010",
+  category: "creative",
+  title: {
+    de: "Ein Miniatur-Ort im Glas",
+    en: "A Miniature World in a Jar"
+  },
+  description: {
+    de: "Erschaffe eine winzige Landschaft in einem durchsichtigen Glas. Ob geheimnisvoller Wald, fremder Planet oder verwunschener Garten: Du gestaltest einen kleinen Ort mit eigener Atmosphäre und vielen liebevollen Details.",
+    en: "Create a tiny landscape inside a clear glass container. Whether it is a mysterious forest, an alien planet, or an enchanted garden, build a miniature place with its own atmosphere and carefully crafted details."
+  },
+  duration: {
+    preparation: { min: 10, max: 20 },
+    active: { min: 45, max: 90 },
+    waiting: { min: 0, max: 60 },
+    total: { min: 55, max: 170 }
+  },
+  difficulty: "medium",
+  materials: {
+    de: [
+      "Ein sauberes, durchsichtiges Glas oder ein breiter Kunststoffbehälter",
+      "Kleine Steine oder Kies",
+      "Etwas Sand oder Erde, passend zum Motiv",
+      "Moos, kleine Zweige oder trockenes Naturmaterial",
+      "Kleine selbst gebastelte Figuren oder Dekorationen",
+      "Langer Bastelpinzettel oder Modellbaupinzette",
+      "Holzstäbchen zum vorsichtigen Positionieren",
+      "Präzisions-Klebeapplikator und geeigneter Bastelkleber",
+      "Optional: kleine LED-Lichter, die außerhalb des Glases sicher betrieben werden"
+    ],
+    en: [
+      "A clean, clear glass jar or wide plastic container",
+      "Small stones or gravel",
+      "A little sand or soil, depending on your theme",
+      "Moss, small twigs, or dry natural materials",
+      "Small handmade figures or decorations",
+      "Long craft tweezers or model-making tweezers",
+      "Wooden sticks for careful positioning",
+      "Precision glue applicator and suitable craft glue",
+      "Optional: small LED lights operated safely outside the jar"
+    ]
+  },
+  steps: {
+    de: [
+      "Entscheide dich für einen Miniatur-Ort: zum Beispiel einen Zauberwald, eine verlassene Insel, einen fremden Planeten oder einen geheimen Garten.",
+      "Skizziere deine Landschaft auf Papier. Überlege, wo der Hintergrund, der Boden und die wichtigsten Dekorationen liegen sollen.",
+      "Reinige das Glas und lasse es vollständig trocknen.",
+      "Lege alle Materialien vor dem Basteln bereit. Prüfe, welche Teile durch die Öffnung passen.",
+      "Gestalte zuerst den Boden. Fülle vorsichtig eine dünne Schicht Kies, Sand oder geeignetes Füllmaterial ein.",
+      "Setze größere Elemente wie Zweige, Steine oder selbst gebastelte Gebäude zuerst ein.",
+      "Platziere kleinere Details mit einer langen Pinzette oder einem Holzstäbchen. Arbeite langsam und ohne Druck gegen das Glas.",
+      "Befestige nur dort Teile mit Kleber, wo es nötig ist. Verwende den Kleber sparsam und beachte die Hinweise auf der Verpackung.",
+      "Lass den Kleber entsprechend der Herstellerangaben trocknen. Bewege das Glas währenddessen möglichst nicht.",
+      "Prüfe dein Miniaturwerk von allen Seiten und ergänze bei Bedarf kleine Details.",
+      "Gib deinem Ort einen Namen und schreibe eine kurze Geschichte dazu."
+    ],
+    en: [
+      "Choose a miniature place, such as an enchanted forest, a deserted island, an alien planet, or a secret garden.",
+      "Sketch your landscape on paper. Decide where the background, ground, and main decorations should go.",
+      "Clean the jar and let it dry completely.",
+      "Lay out all your materials before crafting. Check which pieces will fit through the opening.",
+      "Create the ground first. Carefully add a thin layer of gravel, sand, or suitable filler.",
+      "Place larger elements such as twigs, stones, or handmade buildings first.",
+      "Use long tweezers or a wooden stick to position smaller details. Work slowly and avoid pressing against the glass.",
+      "Use glue only where necessary. Apply it sparingly and follow the instructions on the packaging.",
+      "Allow the glue to dry according to the manufacturer's instructions. Avoid moving the jar during this time.",
+      "Inspect your miniature from every side and add small details if needed.",
+      "Give your place a name and write a short story about it."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Baue eine kleine Fantasielandschaft in einem Glas und gib ihr einen eigenen Namen.",
+    en: "Build a tiny fantasy landscape in a jar and give it a name of its own."
+  }
+},
+
 ];
 
 export default activities;
