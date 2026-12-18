@@ -1,5 +1,5 @@
 
-export const activities = [
+const activities = [
   {
     id: "kreativ-020",
 category: "creative",
@@ -92,52 +92,92 @@ category: "creative",
     }
   },
 
-  {
-    id: "upcycling-001",
-    category: "upcycling",
-    title: {
-      de: "Die geheime Box aus einem alten Buch",
-      en: "The Secret Box from an Old Book"
-    },
-    description: {
-      de: "Verwandle ein ausgedientes Buch in eine versteckte Aufbewahrungsbox.",
-      en: "Transform an old book into a hidden storage box."
-    },
-    duration: {
-      preparation: { min: 10, max: 15 },
-      active: { min: 40, max: 60 },
-      waiting: { min: 30, max: 60 },
-      total: { min: 80, max: 135 }
-    },
-    difficulty: "medium",
-    materials: {
-      de: ["Altes Buch", "Bastelkleber", "Pinsel", "Lineal", "Bleistift"],
-      en: ["Old book", "Craft glue", "Brush", "Ruler", "Pencil"]
-    },
-    steps: {
-      de: [
-        "Wähle ein Buch aus, das nicht mehr gebraucht wird.",
-        "Markiere den Bereich für das spätere Fach.",
-        "Lass einen Erwachsenen beim sicheren Zuschneiden der Seiten helfen.",
-        "Klebe die Seiten im Inneren zusammen.",
-        "Lass den Kleber vollständig trocknen.",
-        "Gestalte und nutze deine fertige Box."
-      ],
-      en: [
-        "Choose a book that is no longer needed.",
-        "Mark the area for the compartment.",
-        "Ask an adult to help safely cut the pages.",
-        "Glue the pages together inside.",
-        "Let the glue dry completely.",
-        "Decorate and use your finished box."
-      ]
-    },
-    images: [],
-    shortVersion: {
-      de: "Gestalte zunächst einen kleinen Prototyp aus einem alten Notizbuch.",
-      en: "Start with a small prototype using an old notebook."
-    }
+  
+{
+  id: "upcycling-001",
+  category: "upcycling",
+
+  title: {
+    de: "Die geheime Box aus einem alten Buch",
+    en: "The Secret Box from an Old Book"
   },
+
+  description: {
+    de: "Verwandle ein ausgedientes Hardcover-Buch in eine individuelle Geheimbox. Ob schlicht, bunt, elegant oder fantasievoll gestaltet: Form, Größe und Aussehen bestimmst du selbst.",
+    en: "Transform an unused hardcover book into a unique secret box. Whether simple, colorful, elegant or imaginative: you decide its shape, size and appearance."
+  },
+
+  duration: {
+    preparation: { min: 10, max: 15 },
+    active: { min: 40, max: 60 },
+    waiting: { min: 30, max: 60 },
+    total: { min: 80, max: 135 }
+  },
+
+  difficulty: "medium",
+
+  materials: {
+    de: [
+      "Ein altes Hardcover-Buch, das nicht mehr gebraucht wird",
+      "Bastelkleber",
+      "Kleiner Pinsel",
+      "Lineal",
+      "Bleistift",
+      "Dekoratives Papier oder Stoffreste",
+      "Arbeitsunterlage",
+      "Optional: Farben und Dekorationselemente",
+      "Teppichmesser für den Zuschnitt durch eine erwachsene Person"
+    ],
+    en: [
+      "An unused old hardcover book",
+      "Craft glue",
+      "Small brush",
+      "Ruler",
+      "Pencil",
+      "Decorative paper or fabric scraps",
+      "Protective work surface",
+      "Optional: paints and decorative elements",
+      "Utility knife for cutting by an adult"
+    ]
+  },
+
+  safety: {
+    de: "Das Zuschneiden mit dem Teppichmesser übernimmt ausschließlich eine erwachsene Person. Jugendliche planen und markieren das Fach, führen den Zuschnitt aber nicht selbst aus. Die erwachsene Person beachtet die Herstellerhinweise und sorgt für eine geeignete, geschützte Arbeitsfläche. Klebstoff entsprechend den Herstellerangaben verwenden.",
+    en: "Cutting with the utility knife must be done by an adult only. Young people can plan and mark the compartment but must not perform the cutting themselves. The adult follows the manufacturer's instructions and uses a suitable protected work surface. Use glue according to its instructions."
+  },
+
+  steps: {
+    de: [
+      "Das richtige Buch auswählen: Verwende ein stabiles Hardcover-Buch, das nicht mehr gebraucht wird.",
+      "Das Geheimfach planen: Überlege dir, welche Form und Größe dein Fach bekommen soll. Zeichne den gewünschten Bereich mit Bleistift und Lineal auf die Seiten. Plane einen ausreichend breiten Rand ein.",
+      "Den Arbeitsplatz vorbereiten: Lege eine geeignete Arbeitsunterlage bereit. Eine erwachsene Person übernimmt den Zuschnitt mit dem Teppichmesser. Jugendliche können währenddessen die Gestaltung und Dekoration vorbereiten.",
+      "Die ausgeschnittenen Seiten verkleben: Die erwachsene Person übernimmt den Zuschnitt. Anschließend werden die Innenflächen mit Bastelkleber verbunden, damit eine stabile Box entsteht.",
+      "Alles trocknen lassen: Beachte die Trocknungszeit des Klebers. Vermeide, dass Seiten oder Buchdeckel ungewollt zusammenkleben.",
+      "Den Innenraum gestalten: Verkleide den Boden und die Innenwände nach Wunsch mit dekorativem Papier oder Stoff.",
+      "Die Außenseite gestalten: Verziere den Buchdeckel und die sichtbaren Seiten ganz nach deinem Geschmack. Du kannst den ursprünglichen Buchcharakter erhalten oder etwas völlig Neues daraus machen.",
+      "Das Ergebnis fertigstellen: Kontrolliere, ob alles trocken und stabil ist. Entferne Klebereste und probiere dein Geheimfach vorsichtig aus."
+    ],
+
+    en: [
+      "Choose the right book: Use a sturdy hardcover book that is no longer needed.",
+      "Plan the compartment: Decide what shape and size you want. Mark the desired area on the pages with a pencil and ruler. Leave a sufficiently wide border.",
+      "Prepare the workspace: Set up a suitable protective work surface. An adult takes care of cutting with the utility knife. Young people can prepare the decoration and design.",
+      "Glue the cut pages: The adult performs the cutting. Then glue the inner surfaces together to create a stable box.",
+      "Let everything dry: Follow the glue's drying instructions. Prevent unwanted pages or covers from sticking together.",
+      "Decorate the inside: Cover the bottom and inner walls with decorative paper or fabric as desired.",
+      "Decorate the outside: Personalize the cover and visible pages. Keep the original book appearance or create something completely new.",
+      "Finish the project: Check that everything is dry and stable. Remove glue residue and carefully try out your secret compartment."
+    ]
+  },
+
+  images: [],
+
+  shortVersion: {
+    de: "Plane eine kleine Geheimbox in einem alten Hardcover-Buch und lass den Zuschnitt von einer erwachsenen Person übernehmen. Gestalte anschließend den Innenraum und den Buchdeckel nach deinem Geschmack.",
+    en: "Plan a small secret compartment in an old hardcover book and have an adult do the cutting. Then decorate the inside and cover to your taste."
+  }
+},
+
 
   {
     id: "kreativ-001",
