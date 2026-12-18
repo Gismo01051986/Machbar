@@ -22,12 +22,21 @@ const t=k=>translations[lang][k]??k;
 const allActivities=()=>[...seed,...custom];
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});$("#langToggle").textContent=lang==="de"?"EN":"DE";$("#timeSelect").options[0].textContent=t("anyTime");renderStats();renderCurrent();}
 function categoryName(cat){return translations[lang].categoryNames[cat]||t(cat)}
+
 function filtered(){
-  const limit=$("#timeSelect").value;
-  const result=allActivities().filter(a=>(category==="all"||a.cat===category)&&(limit==="all"||a.time<=Number(limit)));
-  
-  return result;
+  const limit = $("#timeSelect").value;
+
+  return allActivities().filter(a => {
+    const matchesCategory =
+      category === "all" || a.cat === category;
+
+    const matchesTime =
+      limit === "all" || a.time <= Number(limit);
+
+    return matchesCategory && matchesTime;
+  });
 }
+
 function chooseActivity(random=false){
   pool=filtered();
   if(!pool.length){
