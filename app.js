@@ -251,6 +251,7 @@ function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("sh
 function openModal(title,body,actions=[]){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modalActions").innerHTML="";actions.forEach(a=>{const b=document.createElement("button");b.className=a.class||"primary-btn";b.textContent=a.label;b.onclick=a.onClick;$("#modalActions").append(b)});$("#modalBackdrop").hidden=false}
 function closeModal(){$("#modalBackdrop").hidden=true}
 
+
 function startActivity(){
   if(!current)return;
 
@@ -261,16 +262,33 @@ function startActivity(){
     ? current.images
     : [];
 
+  const escapeImageText = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
   const imageHTML=images.map(img=>{
     const src=typeof img==="string" ? img : img.src;
-    const alt=typeof img==="string" ? "" : (img.alt || "");
+
+    let alt="";
+    if(typeof img!=="string" && img.alt){
+      alt=typeof img.alt==="object"
+        ? (img.alt[lang] || img.alt.de || img.alt.en || "")
+        : img.alt;
+    }
 
     if(!src)return "";
 
+    const safeSrc=escapeImageText(src);
+    const safeAlt=escapeImageText(alt);
+
     return `
       <figure class="activity-image">
-        <img src="${src}" alt="${alt}" loading="lazy">
-        ${alt ? `<figcaption>${alt}</figcaption>` : ""}
+        <img src="${safeSrc}" alt="${safeAlt}" loading="lazy">
+        ${safeAlt ? `<figcaption>${safeAlt}</figcaption>` : ""}
       </figure>
     `;
   }).join("");
@@ -303,6 +321,7 @@ function startActivity(){
     ]
   );
 }
+
 
 function toggleFavorite(){if(!current)return;if(favorites.includes(current.id)){favorites=favorites.filter(x=>x!==current.id);toast(t("removedToast"))}else{favorites.push(current.id);toast(t("savedToast"))}saveStore("machbar_favorites",favorites);renderStats();renderCurrent()}
 async function shareCurrent(){if(!current)return;const url=new URL(location.href);url.searchParams.set("idea",current.id);const text=`${current.title[lang]||current.title.de} – MACHBAR`;try{if(navigator.share)await navigator.share({title:"MACHBAR",text,url:url.toString()});else{await navigator.clipboard.writeText(`${text}\n${url}`);toast(t("sharedToast"))}}catch(e){if(e.name!=="AbortError")toast(t("shareFallback")+" "+url)}}
