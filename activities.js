@@ -195,6 +195,64 @@ category: "creative",
       en: "Invent three unusual laws of nature and draw a small scene showing at least two of them."
     }
   },
+  
+  {
+    id: "kreativ-002",
+    category: "creative",
+    title: {
+      de: "Reisebüro für unmögliche Orte",
+      en: "Travel Agency for Impossible Places"
+    },
+    description: {
+      de: "Eröffne dein eigenes Reisebüro und verkaufe Reisen zu Orten, die es nur in deiner Fantasie gibt. Entwickle ein Reiseziel mit besonderen Eigenschaften und gestalte ein überzeugendes Reiseangebot, das neugierig macht.",
+      en: "Open your own travel agency and sell trips to places that exist only in your imagination. Create a destination with unusual features and design a travel offer that makes people curious."
+    },
+    duration: {
+      preparation: { min: 5, max: 10 },
+      active: { min: 35, max: 55 },
+      waiting: { min: 0, max: 0 },
+      total: { min: 40, max: 65 }
+    },
+    difficulty: "medium",
+    materials: {
+      de: [
+        "Papier oder ein Blatt im A4-Format",
+        "Bleistift und Radiergummi",
+        "Buntstifte oder Filzstifte",
+        "Optional: Zeitschriften, alte Prospekte oder Bildmaterial"
+      ],
+      en: [
+        "Paper or an A4 sheet",
+        "Pencil and eraser",
+        "Colored pencils or markers",
+        "Optional: magazines, old brochures, or picture materials"
+      ]
+    },
+    steps: {
+      de: [
+        "Erfinde ein Reiseziel, das es in Wirklichkeit nicht geben kann. Zum Beispiel eine Insel zwischen zwei Wolken, eine Stadt im Inneren eines riesigen Kristalls oder einen Wald, in dem die Jahreszeiten gleichzeitig stattfinden.",
+        "Gib deinem Ort einen Namen und beschreibe drei außergewöhnliche Eigenschaften.",
+        "Überlege dir, welche Erlebnisse Reisende dort erwarten. Was kann man entdecken, sehen oder ausprobieren?",
+        "Erfinde eine passende Unterkunft und ein besonderes Transportmittel, mit dem man dein Reiseziel erreicht.",
+        "Gestalte ein Reiseplakat oder eine kleine Broschüre mit einem Bild, einem Titel und den wichtigsten Informationen.",
+        "Ergänze einen kurzen Werbeslogan, der Lust auf diese ungewöhnliche Reise macht."
+      ],
+      en: [
+        "Invent a destination that cannot exist in reality. For example, an island between two clouds, a city inside a giant crystal, or a forest where all seasons happen at once.",
+        "Give your place a name and describe three unusual features.",
+        "Think about the experiences travelers can have there. What can they discover, see, or try?",
+        "Invent suitable accommodation and a special means of transport to reach your destination.",
+        "Create a travel poster or small brochure with an image, a title, and the most important information.",
+        "Add a short advertising slogan that makes people want to visit this unusual place."
+      ]
+    },
+    images: [],
+    shortVersion: {
+      de: "Erfinde einen unmöglichen Urlaubsort, gib ihm einen Namen und gestalte ein kleines Reiseplakat.",
+      en: "Invent an impossible holiday destination, give it a name, and create a small travel poster."
+    }
+  },
+
 ];
 
 export default activities;
