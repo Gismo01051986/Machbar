@@ -52,23 +52,37 @@ function chooseActivity(random=false){
   renderCurrent();
 }
 function renderCurrent(){
-  
- if(!current){
-  $("#cardTitle").textContent=t("noResults");
-  $("#cardDescription").textContent="";
-  $("#resultCount").textContent="—";
-  return;
-}
+
+  if(!current){
+    $("#cardTitle").textContent=t("noResults");
+    $("#cardDescription").textContent="";
+    $("#resultCount").textContent="—";
+    return;
+  }
 
   const a=current;
-    $("#cardEmoji").textContent=a.emoji;
+
+  $("#cardEmoji").textContent=a.emoji;
   $("#cardTag").textContent=categoryName(a.cat).toUpperCase();
   $("#cardCategory").textContent=categoryName(a.cat);
-  $("#cardTime").textContent=`${a.time} ${t("minutes")}`;
+
+  const duration = a.duration?.total;
+
+  if(duration && duration.min != null && duration.max != null){
+    $("#cardTime").textContent =
+      duration.min === duration.max
+        ? `${duration.max} ${t("minutes")}`
+        : `${duration.min}–${duration.max} ${t("minutes")}`;
+  } else {
+    $("#cardTime").textContent=`${a.time} ${t("minutes")}`;
+  }
+
   $("#cardTitle").textContent=a.title[lang]||a.title.de;
   $("#cardDescription").textContent=a.desc[lang]||a.desc.de;
+
   $("#favoriteBtn").classList.toggle("selected",favorites.includes(a.id));
   $("#favoriteBtn").textContent=favorites.includes(a.id)?"♥":"♡";
+
   $("#resultCount").textContent=`${pool.length?poolIndex+1:0} / ${pool.length}`;
 
   const colors={
@@ -76,7 +90,8 @@ function renderCurrent(){
     learn:"linear-gradient(135deg,#266f92,#1b284b)",
     fun:"linear-gradient(135deg,#bd704b,#48284f)",
     focus:"linear-gradient(135deg,#238b78,#1d3043)",
-    calm:"linear-gradient(135deg,#548d83,#263d4c)"
+    calm:"linear-gradient(135deg,#548d83,#263d4c)",
+    upcycling:"linear-gradient(135deg,#a17a45,#394b37)"
   };
 
   $("#cardArt").style.background=colors[a.cat]||colors.creative;
