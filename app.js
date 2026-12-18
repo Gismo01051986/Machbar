@@ -151,7 +151,7 @@ const getStore=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key)
 const saveStore=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
 let custom=getStore("machbar_custom",[]), favorites=getStore("machbar_favorites",[]), completed=getStore("machbar_completed",[]);
 const t=k=>translations[lang][k]??k;
-const allActivities = () => {  console.log("MACHBAR-KATALOG:", activities.map(a => a.id));
+const allActivities = () => {  
   const catalog = activities.map(a => ({
     ...a,
     cat: a.category,
