@@ -137,7 +137,64 @@ category: "creative",
       de: "Gestalte zunächst einen kleinen Prototyp aus einem alten Notizbuch.",
       en: "Start with a small prototype using an old notebook."
     }
-  }
+  },
+
+  {
+    id: "kreativ-001",
+    category: "creative",
+    title: {
+      de: "Eine Stadt mit eigenen Naturgesetzen",
+      en: "A City with Its Own Laws of Nature"
+    },
+    description: {
+      de: "Erschaffe eine Stadt, in der die Natur ganz anders funktioniert als bei uns. Vielleicht regnet es dort nach oben, Pflanzen leuchten nachts oder Häuser wachsen wie Bäume. Entwickle eine eigene Welt, gib ihr Regeln und zeichne einen Ausschnitt davon.",
+      en: "Create a city where nature works differently than it does here. Perhaps rain falls upwards, plants glow at night, or houses grow like trees. Invent your own world, give it rules, and draw a scene from it."
+    },
+    duration: {
+      preparation: { min: 5, max: 10 },
+      active: { min: 35, max: 60 },
+      waiting: { min: 0, max: 0 },
+      total: { min: 40, max: 70 }
+    },
+    difficulty: "medium",
+    materials: {
+      de: [
+        "Papier oder Skizzenbuch",
+        "Bleistift und Radiergummi",
+        "Buntstifte, Filzstifte oder andere Zeichenmaterialien",
+        "Optional: Lineal und Farbreferenzen"
+      ],
+      en: [
+        "Paper or a sketchbook",
+        "Pencil and eraser",
+        "Colored pencils, markers, or other drawing materials",
+        "Optional: ruler and color references"
+      ]
+    },
+    steps: {
+      de: [
+        "Lege fest, wo deine Stadt liegt: auf einer schwebenden Insel, unter Wasser, in einem riesigen Baum oder an einem ganz anderen Ort.",
+        "Erfinde drei Naturgesetze, die in deiner Stadt gelten. Zum Beispiel: Schatten bewegen sich selbstständig, Wasser fließt bergauf oder Pflanzen geben nachts Licht ab.",
+        "Überlege dir, wie diese Gesetze den Alltag verändern. Wie wohnen die Menschen? Wie kommen sie zur Schule oder zur Arbeit? Welche Gebäude und Verkehrsmittel gibt es?",
+        "Zeichne einen Ausschnitt deiner Stadt. Zeige dabei mindestens zwei Dinge, die durch deine Naturgesetze möglich werden.",
+        "Ergänze kleine Details wie Schilder, ungewöhnliche Pflanzen, Fahrzeuge oder besondere Gebäude.",
+        "Gib deiner Stadt einen Namen und schreibe ihre drei wichtigsten Naturgesetze dazu."
+      ],
+      en: [
+        "Decide where your city is located: on a floating island, underwater, inside a giant tree, or somewhere completely different.",
+        "Invent three laws of nature that apply in your city. For example: shadows move independently, water flows uphill, or plants glow at night.",
+        "Think about how these laws change everyday life. How do people live? How do they get to school or work? What buildings and transport exist?",
+        "Draw a scene from your city. Show at least two things made possible by your invented laws of nature.",
+        "Add small details such as signs, unusual plants, vehicles, or special buildings.",
+        "Give your city a name and write down its three most important laws of nature."
+      ]
+    },
+    images: [],
+    shortVersion: {
+      de: "Erfinde drei ungewöhnliche Naturgesetze und zeichne eine kleine Szene, in der mindestens zwei davon sichtbar werden.",
+      en: "Invent three unusual laws of nature and draw a small scene showing at least two of them."
+    }
+  },
 ];
 
 export default activities;
