@@ -344,6 +344,244 @@ category: "creative",
     en: "Turn an unusual shape into a small imaginative drawing."
   }
 },
+  {
+  i:d "kreativ-005",
+  category: "creative",
+  title: {
+    de: "Schatten werden zu Fantasiewesen",
+    en: "Shadows Become Fantasy Creatures"
+  },
+  description: {
+    de: "Verwandle echte Schatten in ungewöhnliche Figuren und Fantasiewesen. Nutze eine Lichtquelle, Gegenstände und deine Vorstellungskraft, um aus zufälligen Schattenformen eigene Charaktere und kleine Geschichten entstehen zu lassen.",
+    en: "Transform real shadows into unusual characters and fantasy creatures. Use a light source, objects, and your imagination to turn random shadow shapes into original characters and little stories."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 25, max: 40 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 30, max: 50 }
+  },
+  difficulty: "easy",
+  materials: {
+    de: [
+      "Eine helle Lampe oder Sonnenlicht",
+      "Ein Blatt Papier oder eine helle Wand",
+      "Kleine Gegenstände mit interessanten Formen",
+      "Bleistift",
+      "Buntstifte oder Filzstifte"
+    ],
+    en: [
+      "A bright lamp or sunlight",
+      "A sheet of paper or a light-colored wall",
+      "Small objects with interesting shapes",
+      "Pencil",
+      "Colored pencils or markers"
+    ]
+  },
+  steps: {
+    de: [
+      "Suche dir einen Platz, an dem du eine deutliche Schattenfläche sehen kannst.",
+      "Stelle einen Gegenstand zwischen die Lichtquelle und die Wand oder das Papier.",
+      "Bewege den Gegenstand vorsichtig, bis ein interessanter Schatten entsteht.",
+      "Betrachte den Schatten aus verschiedenen Blickwinkeln und überlege, an welches Wesen oder welche Figur er dich erinnert.",
+      "Zeichne die Schattenform auf Papier nach und ergänze Augen, Körperteile, Kleidung oder andere Details.",
+      "Gib deinem Fantasiewesen einen Namen und überlege dir eine besondere Fähigkeit.",
+      "Erfinde einen kurzen Satz, der erzählt, wo dein Wesen lebt oder was es erlebt."
+    ],
+    en: [
+      "Find a place where you can see a clear shadow.",
+      "Place an object between the light source and the wall or paper.",
+      "Carefully move the object until an interesting shadow appears.",
+      "Look at the shadow from different angles and think about which creature or character it reminds you of.",
+      "Trace the shadow shape on paper and add eyes, body parts, clothing, or other details.",
+      "Give your fantasy creature a name and invent a special ability for it.",
+      "Write a short sentence describing where your creature lives or what it experiences."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Verwandle einen ungewöhnlichen Schatten in ein Fantasiewesen und gib ihm einen Namen.",
+    en: "Turn an unusual shadow into a fantasy creature and give it a name."
+  }
+},
+  {
+  id: "kreativ-006",
+  category: "creative",
+  title: {
+    de: "Nachrichten aus einer anderen Welt",
+    en: "News from Another World"
+  },
+  description: {
+    de: "Stell dir vor, du bist Reporter in einer völlig fremden Welt. Dort passieren Dinge, die auf der Erde undenkbar wären. Erfinde eine außergewöhnliche Nachricht und gestalte daraus eine eigene Titelseite oder einen kurzen Nachrichtenbericht.",
+    en: "Imagine you are a reporter in a completely different world. Strange things happen there that would be unimaginable on Earth. Invent an extraordinary news story and turn it into your own newspaper front page or a short news report."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 30, max: 45 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 35, max: 55 }
+  },
+  difficulty: "medium",
+  materials: {
+    de: [
+      "Papier oder ein Blatt im A4-Format",
+      "Bleistift und Radiergummi",
+      "Buntstifte oder Filzstifte",
+      "Optional: alte Zeitungen oder Zeitschriften als Gestaltungsvorlage"
+    ],
+    en: [
+      "Paper or an A4 sheet",
+      "Pencil and eraser",
+      "Colored pencils or markers",
+      "Optional: old newspapers or magazines for layout inspiration"
+    ]
+  },
+  steps: {
+    de: [
+      "Erfinde eine Welt, in der ungewöhnliche Dinge möglich sind. Das kann ein fremder Planet, eine Unterwasserstadt oder eine geheime Parallelwelt sein.",
+      "Überlege dir ein überraschendes Ereignis, über das unbedingt berichtet werden müsste.",
+      "Gib deiner Nachricht eine auffällige Überschrift, die neugierig macht.",
+      "Schreibe einen kurzen Bericht mit den wichtigsten Informationen: Was ist passiert? Wo ist es passiert? Wer ist beteiligt? Warum ist es außergewöhnlich?",
+      "Erfinde einen Namen für deine Zeitung oder deinen Nachrichtensender.",
+      "Gestalte eine Titelseite mit Überschrift, Bericht, einem passenden Bild und kleinen Zusatzmeldungen.",
+      "Ergänze optional ein kurzes Reporter-Zitat oder eine erfundene Expertenmeinung."
+    ],
+    en: [
+      "Invent a world where unusual things are possible. It could be an alien planet, an underwater city, or a secret parallel world.",
+      "Think of a surprising event that deserves to be reported.",
+      "Give your story a striking headline that makes people curious.",
+      "Write a short report with the key information: What happened? Where did it happen? Who was involved? Why is it unusual?",
+      "Invent a name for your newspaper or news channel.",
+      "Create a front page with a headline, report, matching picture, and small additional stories.",
+      "Optionally add a short reporter quote or an invented expert opinion."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Erfinde eine verrückte Nachricht aus einer Fantasiewelt und gestalte eine kleine Titelseite.",
+    en: "Invent a strange news story from a fantasy world and create a small newspaper front page."
+  }
+},
+  {
+  id: "kreativ-007",
+  category: "creative",
+  title: {
+    de: "Das Museum der merkwürdigen Dinge",
+    en: "The Museum of Strange Things"
+  },
+  description: {
+    de: "Eröffne dein eigenes Museum mit Ausstellungsstücken, die es nirgendwo sonst gibt. Erfinde ungewöhnliche Fundstücke, gib ihnen geheimnisvolle Geschichten und gestalte eine kleine Ausstellung.",
+    en: "Open your own museum filled with exhibits that exist nowhere else. Invent unusual discoveries, give them mysterious stories, and create a small exhibition."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 35, max: 50 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 40, max: 60 }
+  },
+  difficulty: "medium",
+  materials: {
+    de: [
+      "Papier oder ein kleines Heft",
+      "Bleistift und Radiergummi",
+      "Buntstifte oder Filzstifte",
+      "Optional: kleine Fundstücke oder Verpackungsreste"
+    ],
+    en: [
+      "Paper or a small notebook",
+      "Pencil and eraser",
+      "Colored pencils or markers",
+      "Optional: small found objects or packaging leftovers"
+    ]
+  },
+  steps: {
+    de: [
+      "Überlege dir ein ungewöhnliches Museumsthema. Zum Beispiel ein Museum vergessener Geräusche, verschwundener Farben oder ausgestorbener Fantasiegegenstände.",
+      "Erfinde mindestens drei Ausstellungsstücke, die zu deinem Thema passen.",
+      "Gib jedem Ausstellungsstück einen besonderen Namen.",
+      "Schreibe zu jedem Stück eine kurze Beschreibung: Woher stammt es? Wofür wurde es benutzt? Warum ist es so besonders?",
+      "Zeichne deine Ausstellungsstücke oder gestalte kleine Modelle aus vorhandenen Materialien.",
+      "Ordne deine Exponate in einer kleinen Ausstellung an.",
+      "Gestalte ein Eingangsschild mit dem Namen deines Museums und einem kurzen Einladungstext."
+    ],
+    en: [
+      "Think of an unusual museum theme, such as a museum of forgotten sounds, vanished colors, or extinct imaginary objects.",
+      "Invent at least three exhibits that fit your theme.",
+      "Give each exhibit a special name.",
+      "Write a short description for each one: Where did it come from? What was it used for? Why is it special?",
+      "Draw your exhibits or create small models from materials you already have.",
+      "Arrange your exhibits into a small exhibition.",
+      "Create an entrance sign with your museum's name and a short invitation."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Erfinde drei merkwürdige Ausstellungsstücke und eröffne dein eigenes Fantasiemuseum.",
+    en: "Invent three strange exhibits and open your own imaginary museum."
+  }
+},
+  {
+  id: "kreativ-008",
+  category: "creative",
+  title: {
+    de: "Entwirf dein eigenes Stoffdesign",
+    en: "Design Your Own Fabric Pattern"
+  },
+  description: {
+    de: "Entwickle ein eigenes Muster, das später auf Stoff, Kleidung oder Accessoires gedruckt werden könnte. Experimentiere mit Formen, Farben und Wiederholungen und gestalte daraus ein zusammenhängendes Design.",
+    en: "Create your own pattern that could later be printed on fabric, clothing, or accessories. Experiment with shapes, colors, and repetition to create a coordinated design."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 30, max: 45 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 35, max: 55 }
+  },
+  difficulty: "easy",
+  materials: {
+    de: [
+      "Papier oder ein Blatt im A4-Format",
+      "Bleistift und Radiergummi",
+      "Buntstifte oder Filzstifte",
+      "Lineal",
+      "Optional: Transparentpapier oder kariertes Papier"
+    ],
+    en: [
+      "Paper or an A4 sheet",
+      "Pencil and eraser",
+      "Colored pencils or markers",
+      "Ruler",
+      "Optional: tracing paper or squared paper"
+    ]
+  },
+  steps: {
+    de: [
+      "Entscheide dich für ein Thema für dein Stoffdesign. Das kann Natur, Weltraum, geometrische Formen, Tiere oder etwas völlig Eigenes sein.",
+      "Zeichne drei bis fünf kleine Grundelemente, die in deinem Muster vorkommen sollen.",
+      "Überlege dir, wie diese Elemente angeordnet werden: regelmäßig, versetzt, gespiegelt oder scheinbar zufällig.",
+      "Zeichne ein kleines Musterfeld und wiederhole deine Elemente darin.",
+      "Achte darauf, dass die Formen zusammenpassen und das Muster auch aus etwas Entfernung interessant wirkt.",
+      "Färbe dein Design mit einer bewusst ausgewählten Farbpalette aus.",
+      "Zeichne einen Ausschnitt deines Musters auf eine größere Fläche, damit es wie ein echter Stoff aussehen kann.",
+      "Gib deinem Design einen Namen und überlege dir, auf welchem Produkt es besonders gut wirken würde."
+    ],
+    en: [
+      "Choose a theme for your fabric design. It could be nature, space, geometric shapes, animals, or something completely original.",
+      "Draw three to five small basic elements that will appear in your pattern.",
+      "Decide how these elements should be arranged: regularly, staggered, mirrored, or seemingly randomly.",
+      "Draw a small pattern area and repeat your elements throughout it.",
+      "Make sure the shapes work together and that the pattern looks interesting from a distance.",
+      "Color your design using a deliberately chosen color palette.",
+      "Draw a section of your pattern across a larger area so it looks like real fabric.",
+      "Give your design a name and decide which product it would look best on."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Entwirf ein eigenes Muster und gestalte daraus ein kleines Stoffdesign.",
+    en: "Create your own pattern and turn it into a small fabric design."
+  }
+},
 ];
 
 export default activities;
