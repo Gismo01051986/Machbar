@@ -252,7 +252,98 @@ category: "creative",
       en: "Invent an impossible holiday destination, give it a name, and create a small travel poster."
     }
   },
-
+{
+  id: "kreativ-003",
+  category: "creative",
+  title: {
+    de: "Der Gegenstand mit geheimer Funktion",
+    en: "The Object with a Secret Function"
+  },
+  description: {
+    de: "Wähle einen gewöhnlichen Gegenstand und erfinde eine völlig neue, überraschende Funktion für ihn. Entwickle eine kleine Produktidee und präsentiere sie wie eine echte Erfindung.",
+    en: "Choose an ordinary object and invent a completely new, surprising function for it. Develop a small product idea and present it like a real invention."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 25, max: 40 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 30, max: 50 }
+  },
+  difficulty: "easy",
+  materials: {
+    de: ["Ein gewöhnlicher Gegenstand", "Papier", "Stifte"],
+    en: ["An everyday object", "Paper", "Pens"]
+  },
+  steps: {
+    de: [
+      "Wähle einen gewöhnlichen Gegenstand aus deiner Umgebung.",
+      "Überlege dir drei ungewöhnliche Funktionen, die dieser Gegenstand haben könnte.",
+      "Entscheide dich für die spannendste Idee.",
+      "Gib deiner Erfindung einen Namen.",
+      "Zeichne den Gegenstand mit seiner neuen Funktion.",
+      "Schreibe eine kurze Produktbeschreibung und einen Werbeslogan."
+    ],
+    en: [
+      "Choose an ordinary object from your surroundings.",
+      "Think of three unusual functions this object could have.",
+      "Choose the most interesting idea.",
+      "Give your invention a name.",
+      "Draw the object with its new function.",
+      "Write a short product description and an advertising slogan."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Erfinde eine neue Funktion für einen Alltagsgegenstand und zeichne deine Idee.",
+    en: "Invent a new function for an everyday object and draw your idea."
+  }
+},
+  {
+  id: "kreativ-004",
+  category: "creative",
+  title: {
+    de: "Was ist das eigentlich?",
+    en: "What Could This Be?"
+  },
+  description: {
+    de: "Betrachte eine ungewöhnliche Form oder ein Detail eines Gegenstands aus nächster Nähe. Verwandle das Gesehene in etwas völlig anderes und entwickle daraus ein eigenes Bild.",
+    en: "Look closely at an unusual shape or detail of an object. Transform what you see into something completely different and turn it into your own picture."
+  },
+  duration: {
+    preparation: { min: 5, max: 10 },
+    active: { min: 20, max: 35 },
+    waiting: { min: 0, max: 0 },
+    total: { min: 25, max: 45 }
+  },
+  difficulty: "easy",
+  materials: {
+    de: ["Papier", "Bleistift", "Buntstifte oder Filzstifte", "Optional: ein kleiner Gegenstand als Vorlage"],
+    en: ["Paper", "Pencil", "Colored pencils or markers", "Optional: a small object as a reference"]
+  },
+  steps: {
+    de: [
+      "Suche dir ein interessantes Detail: zum Beispiel eine Rundung, eine ungewöhnliche Oberfläche oder eine interessante Schattenform.",
+      "Betrachte nur die Form und versuche zunächst nicht zu erkennen, wozu sie gehört.",
+      "Überlege dir mindestens drei verschiedene Dinge, an die dich diese Form erinnert.",
+      "Wähle eine Idee aus und ergänze Linien, Formen und Details.",
+      "Verwandle die ursprüngliche Form in eine vollständige Zeichnung.",
+      "Gib deinem Bild einen Titel, der die neue Bedeutung verrät."
+    ],
+    en: [
+      "Find an interesting detail, such as a curve, an unusual surface, or an interesting shadow shape.",
+      "Look only at the shape and try not to identify what it belongs to.",
+      "Think of at least three different things the shape reminds you of.",
+      "Choose one idea and add lines, shapes, and details.",
+      "Turn the original shape into a complete drawing.",
+      "Give your picture a title that reveals its new meaning."
+    ]
+  },
+  images: [],
+  shortVersion: {
+    de: "Verwandle eine ungewöhnliche Form in eine kleine Fantasiezeichnung.",
+    en: "Turn an unusual shape into a small imaginative drawing."
+  }
+},
 ];
 
 export default activities;
