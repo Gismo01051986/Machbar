@@ -345,7 +345,7 @@ category: "creative",
   }
 },
   {
-  i:d "kreativ-005",
+id: "kreativ-005",
   category: "creative",
   title: {
     de: "Schatten werden zu Fantasiewesen",
