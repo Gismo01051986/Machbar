@@ -19,7 +19,25 @@ const getStore=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key)
 const saveStore=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
 let custom=getStore("machbar_custom",[]), favorites=getStore("machbar_favorites",[]), completed=getStore("machbar_completed",[]);
 const t=k=>translations[lang][k]??k;
-const allActivities=()=>[...seed,...custom];
+const allActivities = () => {
+  const catalog = activities.map(a => ({
+    ...a,
+    cat: a.category,
+    time: a.duration?.total?.max ?? 30,
+    emoji: "✨",
+    desc: a.description,
+    steps: {
+      de: Array.isArray(a.steps?.de)
+        ? a.steps.de.map((s, i) => `${i + 1}. ${s}`).join("\n")
+        : a.steps?.de || "",
+      en: Array.isArray(a.steps?.en)
+        ? a.steps.en.map((s, i) => `${i + 1}. ${s}`).join("\n")
+        : a.steps?.en || ""
+    }
+  }));
+
+  return [...catalog, ...seed, ...custom];
+};
 function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});$("#langToggle").textContent=lang==="de"?"EN":"DE";$("#timeSelect").options[0].textContent=t("anyTime");renderStats();renderCurrent();}
 function categoryName(cat){return translations[lang].categoryNames[cat]||t(cat)}
 
