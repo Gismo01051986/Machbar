@@ -248,11 +248,21 @@ category: "creative",
     ]
   },
   images: [
-    {
-      src: "./images/reisebuero-unmoegliche-orte.png",
-      alt: "Eine fantastische Insel zwischen schwebenden Wolken mit leuchtenden Gebäuden."
+  {
+    src: "./images/reisebuero-unmoegliche-orte.png",
+    alt: {
+      de: "Beispiel für ein Fantasie-Reiseplakat mit einer schwebenden Stadt über den Wolken.",
+      en: "Example of a fantasy travel poster featuring a floating city above the clouds."
     }
-  ],
+  },
+  {
+    src: "./images/reisebuero-unmoegliche-orte.png",
+    alt: {
+      de: "Noch einmal das Reiseplakat als Test für mehrere Bilder.",
+      en: "The travel poster shown again to test multiple images."
+    }
+  }
+],
   shortVersion: {
     de: "Erfinde einen unmöglichen Urlaubsort, gib ihm einen Namen und gestalte ein kleines Reiseplakat.",
     en: "Invent an impossible holiday destination, give it a name, and create a small travel poster."
