@@ -253,6 +253,7 @@ function closeModal(){$("#modalBackdrop").hidden=true}
 
 
 
+
 function startActivity(){
   if(!current)return;
 
@@ -264,64 +265,10 @@ function startActivity(){
     "'": "&#39;"
   })[char]);
 
-  // Beschreibung
-  const description = current.desc?.[lang]
-    || current.desc?.de
-    || "";
+  // Bild mit Sprachunterstützung
+  const renderImage = (img, extraClass = "") => {
+    if(!img)return "";
 
-  // Materialien
-  const materials = current.materials?.[lang]
-    || current.materials?.de
-    || [];
-
-  const materialsHTML = materials.length
-    ? `
-      <section class="activity-materials">
-        <h3>${lang === "de" ? "Materialien" : "Materials"}</h3>
-        <p>${lang === "de"
-          ? "Hake ab, was du bereits vorbereitet hast:"
-          : "Check off everything you have prepared:"}</p>
-        <ul class="material-checklist">
-          ${materials.map(item => `
-            <li>
-              <label>
-                <input type="checkbox">
-                ${escapeHTML(item)}
-              </label>
-            </li>
-          `).join("")}
-        </ul>
-      </section>
-    `
-    : "";
-
-  // Sicherheitshinweis
-  const safety = current.safety?.[lang]
-    || current.safety?.de
-    || "";
-
-  const safetyHTML = safety
-    ? `
-      <section class="activity-safety">
-        <h3>⚠️ ${lang === "de" ? "Sicherheit" : "Safety"}</h3>
-        <p>${escapeHTML(safety)}</p>
-      </section>
-    `
-    : "";
-
-  // Arbeitsschritte
-  const steps = current.steps?.[lang]
-    || current.steps?.de
-    || "";
-
-  const stepsHTML = escapeHTML(steps).replace(/\n/g, "<br>");
-
-  // Bilder
-  const images = Array.isArray(current.images)
-    ? current.images
-    : [];
-
-  const imageHTML = images.map(img => {
     const src = typeof img === "string" ? img : img.src;
 
     let alt = "";
@@ -338,12 +285,106 @@ function startActivity(){
     const safeAlt = escapeHTML(alt);
 
     return `
-      <figure class="activity-image">
+      <figure class="activity-image ${extraClass}">
         <img src="${safeSrc}" alt="${safeAlt}" loading="lazy">
         ${safeAlt ? `<figcaption>${safeAlt}</figcaption>` : ""}
       </figure>
     `;
-  }).join("");
+  };
+
+  // Beschreibung
+  const description = current.desc?.[lang]
+    || current.desc?.de
+    || "";
+
+  // Materialien
+  const materials = current.materials?.[lang]
+    || current.materials?.de
+    || [];
+
+  const materialImages = Array.isArray(current.materialImages)
+    ? current.materialImages
+    : [];
+
+  const materialsHTML = materials.length
+    ? `
+      <section class="activity-materials">
+        <h3>${lang === "de" ? "Materialien" : "Materials"}</h3>
+        <p>${lang === "de"
+          ? "Hake ab, was du bereits vorbereitet hast:"
+          : "Check off everything you have prepared:"}</p>
+
+        <ul class="material-checklist">
+          ${materials.map(item => `
+            <li>
+              <label>
+                <input type="checkbox">
+                ${escapeHTML(item)}
+              </label>
+            </li>
+          `).join("")}
+        </ul>
+
+        ${materialImages.map(img => renderImage(img, "material-image")).join("")}
+      </section>
+    `
+    : "";
+
+  // Sicherheit
+  const safety = current.safety?.[lang]
+    || current.safety?.de
+    || "";
+
+  const safetyHTML = safety
+    ? `
+      <section class="activity-safety">
+        <h3>⚠️ ${lang === "de" ? "Sicherheit" : "Safety"}</h3>
+        <p>${escapeHTML(safety)}</p>
+      </section>
+    `
+    : "";
+
+  // Arbeitsschritte
+  const rawSteps = current.steps?.[lang]
+    || current.steps?.de
+    || "";
+
+  const steps = Array.isArray(rawSteps)
+    ? rawSteps
+    : String(rawSteps).split("\n").map(step =>
+        step.replace(/^\d+\.\s*/, "").trim()
+      ).filter(Boolean);
+
+  const stepImages = Array.isArray(current.stepImages)
+    ? current.stepImages
+    : [];
+
+  const stepsHTML = steps.map((step, index) => `
+    <div class="activity-step">
+      <h4>${lang === "de" ? "Schritt" : "Step"} ${index + 1}</h4>
+      <p>${escapeHTML(step)}</p>
+      ${stepImages[index]
+        ? renderImage(stepImages[index], "step-image")
+        : ""}
+    </div>
+  `).join("");
+
+  // Fertiges Ergebnis
+  const resultHTML = current.resultImage
+    ? `
+      <section class="activity-result">
+        <h3>${lang === "de" ? "So könnte dein Ergebnis aussehen" : "Your finished project"}</h3>
+        ${renderImage(current.resultImage, "result-image")}
+      </section>
+    `
+    : "";
+
+  // Allgemeine Bilder älterer Aktivitäten
+  const images = Array.isArray(current.images)
+    ? current.images
+    : [];
+
+  const imageHTML = images.map(img => renderImage(img)).join("");
 
   openModal(
     t("started"),
@@ -359,8 +400,10 @@ function startActivity(){
 
       <section class="activity-instructions">
         <h3>${lang === "de" ? "Deine Arbeitsschritte" : "Your steps"}</h3>
-        <p>${stepsHTML}</p>
+        ${stepsHTML}
       </section>
+
+      ${resultHTML}
 
       ${imageHTML}
     `,
@@ -385,6 +428,7 @@ function startActivity(){
     ]
   );
 }
+
 
 
 
