@@ -170,7 +170,11 @@ category: "creative",
     ]
   },
 
-  images: [],
+  materialImages: [],
+
+stepImages: [],
+
+resultImage: null,
 
   shortVersion: {
     de: "Plane eine kleine Geheimbox in einem alten Hardcover-Buch und lass den Zuschnitt von einer erwachsenen Person übernehmen. Gestalte anschließend den Innenraum und den Buchdeckel nach deinem Geschmack.",
